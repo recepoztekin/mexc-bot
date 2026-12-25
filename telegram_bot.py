@@ -2,6 +2,7 @@
 Telegram bildirim modulu.
 """
 
+import html
 import requests
 import config
 
@@ -35,7 +36,7 @@ def format_signal(sig: dict) -> str:
     emoji = "🟢" if sig["direction"] == "LONG" else "🔴"
     arrow = "📈" if sig["direction"] == "LONG" else "📉"
 
-    reasons_text = "\n".join([f"• {r}" for r in sig["reasons"]])
+    reasons_text = "\n".join([f"• {html.escape(r)}" for r in sig["reasons"]])
 
     msg = f"""
 {emoji} <b>{sig['direction']} SINYALI</b> {arrow}
