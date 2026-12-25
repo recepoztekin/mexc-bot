@@ -113,7 +113,7 @@ def scan_once(history: dict) -> int:
         if sig:
             print_signal_console(sig)
             msg = telegram_bot.format_signal(sig)
-            ok = telegram_bot.send_message(msg, parse_mode=None)
+            ok = telegram_bot.send_message(msg)
             
             if ok:
                 print(f"  {C.G}[✓] Telegram'a gonderildi{C.END}")
